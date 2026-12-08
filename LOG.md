@@ -45,3 +45,4 @@
   Lexicon stays frozen; this noise works against finding an effect.
 * Note on validity, not precision: many low hits concern precipitation, convection or later days, not
   tomorrow's temperature. That also dilutes the score against a temperature target.
+* MOS CSV sometimes prints midnight as a bare date; parsing now uses format='mixed' (earlier files would have errored, not mis-parsed). Resumed.

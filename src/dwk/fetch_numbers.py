@@ -22,8 +22,8 @@ def mos_year(station: str, model: str, year: int) -> pd.DataFrame:
     df = pd.read_csv(io.BytesIO(raw))
     if df.empty:
         return df
-    df["runtime"] = pd.to_datetime(df["runtime"])
-    df["ftime"] = pd.to_datetime(df["ftime"])
+    df["runtime"] = pd.to_datetime(df["runtime"], format="mixed")
+    df["ftime"] = pd.to_datetime(df["ftime"], format="mixed")
     if model in ("GFS", "NAM"):
         df = df[(df.runtime.dt.hour == 12) & df["n_x"].notna()][["runtime", "ftime", "n_x"]]
     else:
