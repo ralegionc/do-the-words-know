@@ -45,6 +45,10 @@ def station_panel(station: str) -> pd.DataFrame:
     for c in p.columns:
         if c != "date":
             p[c] = pd.to_numeric(p[c], errors="coerce")
+    # MOS and CLI use 999-style sentinels for missing; no CONUS temperature is outside -80..140 F
+    temps = [c for c in p.columns if c.endswith(("_max", "_min")) and not c.startswith("nbmsd")] + ["hi_obs", "lo_obs"]
+    for c in temps:
+        p.loc[(p[c] < -80) | (p[c] > 140), c] = float("nan")
     p["E_gfs_max"] = (p.gfs_max - p.hi_obs).abs()
     p["E_gfs_min"] = (p.gfs_min - p.lo_obs).abs()
     p["E_gfs"] = (p.E_gfs_max + p.E_gfs_min) / 2

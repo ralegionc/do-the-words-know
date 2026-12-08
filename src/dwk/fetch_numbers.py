@@ -36,7 +36,8 @@ def mos_year(station: str, model: str, year: int) -> pd.DataFrame:
 
 def cli_year(station: str, year: int) -> pd.DataFrame:
     js = json.loads(get(f"{IEM}/json/cli.py", {"station": station, "year": year}, min_bytes=10))
-    rows = [{"station": station, "valid": r["valid"], "high": r.get("high"), "low": r.get("low"),
+    # CLI uses "M" for missing, so keep values as text; panel.py converts to numbers
+    rows = [{"station": station, "valid": r["valid"], "high": str(r.get("high")), "low": str(r.get("low")),
              "product": r.get("product")} for r in js.get("results", [])]
     return pd.DataFrame(rows)
 

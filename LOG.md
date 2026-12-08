@@ -32,3 +32,6 @@
   a smaller station than the office's main city (DMX -> KALO Waterloo, BOX -> KBDL Hartford, BTV -> K1V4
   St. Johnsbury). That is the registered, outcome-blind rule, so it stays; noted as a limit.
 * 115 of 116 offices got a station. MQT dropped by rule: its only CLI station KMQT has no GFS MOS on the check dates.
+* CLI "M" missing values broke the parquet write; CLI values now stored as text and converted in panel.py.
+* NAM MOS uses 999 for missing (spread hit 456 at KABQ). Temperatures outside -80..140 F now set missing. Test added.
+* KABQ check (errors only, no text): GFS MAE 2.41 F, NBM 1.84 F, no missing years.
