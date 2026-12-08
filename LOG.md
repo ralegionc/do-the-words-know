@@ -8,3 +8,18 @@
 * One multi-PIL AFD request covers all offices for a day window (about 1.5 MB, 2 s). MOS needs one request per
   station-year (about 3.2 MB GFS, 5 MB NBS).
 * Wrote PREREGISTRATION.md and config/lexicon.yaml before downloading outcome data.
+
+### Pilot lexicon review (2008 text only, 35,513 AFDs, no errors joined)
+
+* Most phrases read as forecast uncertainty. `uncertain*` dominates (3,436 hits), then `challenge*` (1,520),
+  `difficult` (1,300), `tricky` (1,053).
+* Changed for precision, as the registration allows for pilot text:
+  * bare `difficult` dropped: often physical ("more difficult to generate showers"). Kept `difficult forecast/call`
+    and `difficult to foresee/determine/forecast/know/discern/predict`.
+  * bare `challenge/challenging` replaced by forecast-challenge phrasings.
+  * bare `run-to-run` dropped: also appears in confident text ("better run-to-run consistency"). Added
+    `run-to-run inconsistency/variability/changes` and `poor/little/lack of/low consistency`.
+  * "models are NOT in good agreement" was counted as confidence. `good agreement` now has negation lookbehinds,
+    and `not/little/poor/lack of (good) agreement` and `do not agree` were added to `low`.
+* Analysis code tested on synthetic data (planted effect recovered, null not rejected, FE regression recovers
+  slope, H4 permutation detects planted heterogeneity only).

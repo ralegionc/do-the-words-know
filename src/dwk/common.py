@@ -1,0 +1,46 @@
+"""Shared paths, office list and a polite HTTP getter for the Iowa Environmental Mesonet."""
+from __future__ import annotations
+
+import time
+from pathlib import Path
+
+import requests
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / "data"
+IEM = "https://mesonet.agron.iastate.edu"
+
+# 122 offices that issue CLI reports, minus Alaska, Hawaii, Puerto Rico and Guam (see PREREGISTRATION.md).
+ALL_WFOS = (
+    "ABQ ABR AFC AFG AJK AKQ ALY AMA APX ARX BGM BIS BMX BOI BOU BOX BRO BTV BUF BYZ CAE CAR CHS CLE CRP CTP "
+    "CYS DDC DLH DMX DTX DVN EAX EKA EPZ EWX FFC FGF FGZ FSD FWD GGW GID GJT GLD GRB GRR GSP GUM GYX HFO HGX "
+    "HNX HUN ICT ILM ILN ILX IND IWX JAN JAX JKL KEY LBF LCH LIX LKN LMK LOT LOX LSX LUB LWX LZK MAF MEG MFL "
+    "MFR MHX MKX MLB MOB MPX MQT MRX MSO MTR OAX OHX OKX OTX OUN PAH PBZ PDT PHI PIH PQR PSR PUB RAH REV RIW "
+    "RLX RNK SEW SGF SGX SHV SJT SJU SLC STO TAE TBW TFX TOP TSA TWC UNR VEF"
+).split()
+EXCLUDED = {"AFC", "AFG", "AJK", "HFO", "SJU", "GUM"}
+WFOS = [w for w in ALL_WFOS if w not in EXCLUDED]
+
+_session = requests.Session()
+_session.headers["User-Agent"] = "research-script (python-requests)"
+
+
+def get(url: str, params: dict | None = None, *, min_bytes: int = 1, pause: float = 1.0,
+        timeout: float = 300, tries: int = 6) -> bytes:
+    """GET with pacing and retries. IEM sometimes answers fast requests with an empty body."""
+    waits = [5, 15, 45, 120, 300, 600]
+    last = None
+    for i in range(tries):
+        try:
+            r = _session.get(url, params=params, timeout=timeout)
+            if r.status_code == 200 and len(r.content) >= min_bytes:
+                time.sleep(pause)
+                return r.content
+            if r.status_code == 200 and r.content.startswith(b"ERROR: Could not Find"):
+                time.sleep(pause)
+                return b""
+            last = f"HTTP {r.status_code}, {len(r.content)} bytes"
+        except requests.RequestException as e:  # network hiccup
+            last = repr(e)
+        time.sleep(waits[min(i, len(waits) - 1)])
+    raise RuntimeError(f"giving up on {url} {params}: {last}")
