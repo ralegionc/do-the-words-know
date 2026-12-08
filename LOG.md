@@ -35,3 +35,13 @@
 * CLI "M" missing values broke the parquet write; CLI values now stored as text and converted in panel.py.
 * NAM MOS uses 999 for missing (spread hit 456 at KABQ). Temperatures outside -80..140 F now set missing. Test added.
 * KABQ check (errors only, no text): GFS MAE 2.41 F, NBM 1.84 F, no missing years.
+
+### K5 lexicon precision (read 2026-12-08, no error data)
+
+* 250 hits from 400 random confirmatory days (seed 20261207); judged "expresses confidence about this office's
+  forecast". low 150/150 = 1.00, high 94/100 = 0.94. K5 passes.
+* All six high misses are negations the lookbehinds miss: "least confident", "not 100 percent confident",
+  "not to confident", "not as confident", "too far out to have high confidence", "without higher confidence".
+  Lexicon stays frozen; this noise works against finding an effect.
+* Note on validity, not precision: many low hits concern precipitation, convection or later days, not
+  tomorrow's temperature. That also dilutes the score against a temperature target.

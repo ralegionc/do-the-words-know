@@ -1,0 +1,19 @@
+{
+  "low": {
+    "n": 150,
+    "precision": 1.0
+  },
+  "high": {
+    "n": 100,
+    "precision": 0.94
+  },
+  "pass": true,
+  "false_high": [
+    "CONFIDENT",
+    "HIGH CONFIDENCE",
+    "CONFIDENT",
+    "higher confidence",
+    "CONFIDENT",
+    "confident"
+  ]
+}
