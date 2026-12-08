@@ -1,0 +1,52 @@
+# Regular expressions, matched case-insensitively on near-term AFD text after joining wrapped lines.
+# Each match counts once. Frozen before the confirmatory join (see LOG.md).
+
+low:
+  - '\blow(er)?[- ]confidence\b'
+  - '\bconfidence (is|was|remains|remain|stays|is rather|is fairly|is quite|is very|is still|remains fairly|remains quite|is relatively|is somewhat) ?(rather |fairly |quite |very |relatively |somewhat |still )?(low|limited)\b'
+  - '\b(not|less|un) ?(very |overly |too |all that |that |terribly |particularly )?confident\b'
+  - '\b(n''t|isn''t|aren''t) ?(very |overly |too |all that |that )?confident\b'
+  - '\buncertain(ty|ties)?\b'
+  - '\btricky\b'
+  - '\bchalleng(ing|e)\b'
+  - '\bdifficult\b'
+  - '\btough (call|forecast|one)\b'
+  - '\bboom (or|and) bust\b'
+  - '\bbust(s)? potential\b'
+  - '\b(could|may|might) bust\b'
+  - '\b(models?|guidance|solutions?|ensembles?) (differ|differs|disagree|disagrees|diverge|diverges|vary|varies)\b'
+  - '\bdisagreement\b'
+  - '\b(large|wide|significant|considerable|big|lot of) spread\b'
+  - '\bspread (in|among|between|amongst) (the )?(models?|guidance|solutions|ensembles?|members)\b'
+  - '\binconsisten(t|cy|cies)\b'
+  - '\brun[- ]to[- ]run\b'
+  - '\bflip[- ]flop\w*\b'
+  - '\blow predictability\b'
+  - '\bwild ?card\b'
+  - '\bhard to (pin down|say|tell)\b'
+  - '\bdifficult to (pin down|say|tell)\b'
+  - '\bquestionable\b'
+  - '\bunsure\b'
+
+high:
+  - '\bhigh(er)?[- ]confidence\b'
+  - '\bconfidence (is|was|remains|remain|is fairly|is quite|is very|is relatively) ?(fairly |quite |very |relatively |still )?high\b'
+  - '(?<!not )(?<!less )(?<!un)(?<!n''t )(?<!very )(?<!overly )(?<!too )(?<!that )\b(fairly |quite |very |reasonably |pretty )?confident\b'
+  - '\bgood (agreement|consensus)\b'
+  - '\b(models?|guidance|solutions?|ensembles?) (agree|agrees|are in agreement|in good agreement|in agreement)\b'
+  - '\b(good|strong|reasonable|decent|general) model agreement\b'
+  - '\bconsistent (solutions?|guidance|models?|run[- ]to[- ]run)\b'
+  - '\bstraightforward\b'
+  - '\bhigh predictability\b'
+
+# K3 only: words written after a forecast went wrong.
+hindsight:
+  - '\bbusted\b'
+  - '\bbust(ed)? forecast\b'
+  - '\b(over|under)[- ]?achiev\w*\b'
+  - '\b(over|under)[- ]?perform\w*\b'
+  - '\b(warmer|colder|cooler|milder|hotter) than (forecast|expected|anticipated|predicted|guidance|advertised)\b'
+  - '\b(above|below) (forecast|guidance) (values|levels|highs|lows)?\b'
+  - '\bmissed (the )?(high|low|forecast|temps|temperatures)\b'
+  - '\b(did not|didn''t) pan out\b'
+  - '\bfell short of (forecast|expectations)\b'
