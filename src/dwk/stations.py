@@ -32,13 +32,21 @@ def cli_lists() -> list[dict]:
 
 
 def has_mos(station: str) -> bool:
+    cache_path = DATA / "has_mos.json"
+    cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
+    if station in cache:
+        return cache[station]
+    ok = True
     for day in ("2010-03-01", "2024-03-01"):
         raw = get(f"{IEM}/cgi-bin/request/mos.py",
                   {"station": station, "model": "GFS", "sts": f"{day}T12:00Z", "ets": f"{day}T12:01Z",
                    "format": "csv"}, min_bytes=10)
         if raw.count(b"\n") < 5:
-            return False
-    return True
+            ok = False
+            break
+    cache[station] = ok
+    cache_path.write_text(json.dumps(cache))
+    return ok
 
 
 def rank_candidates(rows: list[dict]) -> dict[str, list[str]]:

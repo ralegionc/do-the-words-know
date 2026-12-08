@@ -23,3 +23,12 @@
     and `not/little/poor/lack of (good) agreement` and `do not agree` were added to `low`.
 * Analysis code tested on synthetic data (planted effect recovered, null not rejected, FE regression recovers
   slope, H4 permutation detects planted heterogeneity only).
+
+### 2026-12-08 station picker
+
+* First run was cut by my own 25-minute shell timeout (not an error in the rule). Added a cache of MOS checks and
+  reran without a limit; MOS and CLI downloads chain after it.
+* Most CLI stations appear on all 48 sample dates, so the registered alphabetical tie-break decides. It often picks
+  a smaller station than the office's main city (DMX -> KALO Waterloo, BOX -> KBDL Hartford, BTV -> K1V4
+  St. Johnsbury). That is the registered, outcome-blind rule, so it stays; noted as a limit.
+* 115 of 116 offices got a station. MQT dropped by rule: its only CLI station KMQT has no GFS MOS on the check dates.
