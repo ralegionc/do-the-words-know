@@ -46,3 +46,14 @@
 * Note on validity, not precision: many low hits concern precipitation, convection or later days, not
   tomorrow's temperature. That also dilutes the score against a temperature target.
 * MOS CSV sometimes prints midnight as a bare date; parsing now uses format='mixed' (earlier files would have errored, not mis-parsed). Resumed.
+
+## 2026-12-08 confirmatory run (results/confirmatory.json)
+
+* Panel: 738,779 office-days with GFS error (412 > 20 F, 84 > 30 F; kept as registered). 657,195 confirmatory
+  office-days with text and error, 115 offices.
+* H1 R = 1.019 (1.013-1.026), fails 1.10. H2 implied 1.005, fails 1.05. H2b 1.004, fails. H4 passes (p 0.001).
+  H5 1.07, fails 1.5. K1 passes by a hair (placebo 1.0065 vs bar 1.0065). K2 passes (rho 0.018). K3 fails
+  (1.14, bar 1.5). K4 passes.
+* Registered verdict: H1-H5 void because K3 failed. Without the void, only H4 would pass.
+* Robustness: confidence-only score R 1.00 (no signal); max errors 1.036, min errors 1.003; both halves ~1.02.
+* Next (exploratory, labelled): lag profile to test alignment, hindsight by day, temperature-sentence score.
