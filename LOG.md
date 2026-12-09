@@ -57,3 +57,13 @@
 * Registered verdict: H1-H5 void because K3 failed. Without the void, only H4 would pass.
 * Robustness: confidence-only score R 1.00 (no signal); max errors 1.036, min errors 1.003; both halves ~1.02.
 * Next (exploratory, labelled): lag profile to test alignment, hindsight by day, temperature-sentence score.
+
+## 2026-12-08 exploratory (results/exploratory.json, labelled exploratory)
+
+* Lag profile: R about 1.02 for discussions written 1 to 3 days before the forecast day, 1.00 for those written on
+  or after it. The signal sits where the text covers the target day, so dates are aligned; K3 failed because
+  hindsight phrases are rare (2.4%) and nearly as common after calm days (2.1%) and before busts.
+* Temperature-sentence score: R 1.011; flagged days (about 10%) errors 3.8% larger.
+* Spread fifths for contrast: 1.40 (1.37 to 1.42) vs words 1.02.
+* Office rho median 0.013, max 0.059 (RAH, SJT, LUB, DDC); 26 offices > 2 SE, 5 < -2 SE; desert Southwest negative.
+* Figures: numbers_vs_words.png (hero), honesty_map.png, lag_profile.png. Cartopy data cached on D:.
