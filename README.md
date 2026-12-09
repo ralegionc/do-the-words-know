@@ -37,7 +37,7 @@ lexicon was tuned only on 2008 text and frozen before the confirmatory run; ever
 | H1 the words know | ratio 1.019 (95% CI 1.013 to 1.026) | 1.10 | fail |
 | H2 beyond model spread and yesterday's miss | implied ratio 1.005 | 1.05 | fail |
 | H2b same, NBM era | implied ratio 1.004 | 1.05 | fail |
-| H3 official forecast too | see [results/h3.json](results/h3.json) | 1.10 | see below |
+| H3 official forecast too (137,384 sampled days) | ratio 1.027 (1.014 to 1.040) | 1.10 | fail |
 | H4 offices differ | permutation p = 0.001 | p < 0.05 | pass |
 | H5 busts flagged in advance | ratio 1.07 | 1.5 | fail |
 | K1 placebo (last year's words) | 1.0065 | under a third of H1's excess | pass, barely |
@@ -71,6 +71,8 @@ Flagstaff) run slightly backwards.
 
 * Restricting the score to sentences about temperature does not help (ratio 1.01). Only about 10% of
   discussions use uncertainty language in a temperature sentence; those days have errors 3.8% larger.
+* Forecasters beat raw GFS MOS by 0.27 F on average (2.62 vs 2.89 F, the H3 known-answer check), and by
+  slightly more on the most uncertain days (0.30 vs 0.28 F).
 * The signal is in tomorrow's high (ratio 1.036), not the low (1.003).
 * The relation between U fifth and error is flat or slightly U-shaped: confident-sounding days are not calmer.
 

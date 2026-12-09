@@ -67,3 +67,10 @@
 * Spread fifths for contrast: 1.40 (1.37 to 1.42) vs words 1.02.
 * Office rho median 0.013, max 0.059 (RAH, SJT, LUB, DDC); 26 offices > 2 SE, 5 < -2 SE; desert Southwest negative.
 * Figures: numbers_vs_words.png (hero), honesty_map.png, lag_profile.png. Cartopy data cached on D:.
+
+## 2026-12-08 H3 (results/h3.json)
+
+* PFM every third day 2016-2025, matched within 25 km: 137,384 office-days, 115 offices (98.5% afternoon Min/Max rows).
+* Known answer passes: official error 2.62 F vs GFS MOS 2.89 F on the same days.
+* H3 R_official 1.027 (1.014 to 1.040), fails 1.10 (and void with the rest by K3). MOS on the same days 1.030.
+* Exploratory: forecaster gain over MOS 0.275 F in the least uncertain fifth, 0.295 F in the most.
